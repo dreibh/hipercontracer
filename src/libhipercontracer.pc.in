@@ -1,0 +1,13 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+exec_prefix=${prefix}
+libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
+
+Name: hipercontracer
+Description: HiPerConTracer Core Library
+Version: @BUILD_VERSION@
+License: GPL-3.0-or-later
+
+Requires: hpctio
+Libs: -L${libdir} -lhipercontracer
+Cflags: -I${includedir}

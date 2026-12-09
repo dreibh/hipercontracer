@@ -797,7 +797,7 @@ int main(int argc, char** argv)
        return 1;
    }
    else if(vm.count("version")) {
-      std::cerr << "HPCT Results" << " " << HPCT_VERSION << "\n";
+      std::cerr << "HPCT Results" << " " << PROJECT_VERSION << "\n";
       return 0;
    }
 

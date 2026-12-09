@@ -119,7 +119,7 @@ int main(int argc, char** argv)
       return 0;
    }
    if(vm.count("version")) {
-      std::cerr << "Pipe Checksum" << " " << HPCT_VERSION << "\n";
+      std::cerr << "Pipe Checksum" << " " << PROJECT_VERSION << "\n";
       return 0;
    }
    if(digestName == "") {

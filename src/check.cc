@@ -41,7 +41,7 @@
 // ###### Check environment #################################################
 void checkEnvironment(const char* programName)
 {
-   std::cout << programName << " " << HPCT_VERSION << "\n";
+   std::cout << programName << " " << PROJECT_VERSION << "\n";
 
    // ====== System information =============================================
    struct utsname sysInfo;

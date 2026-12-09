@@ -33,9 +33,14 @@ PROJECT(hipercontracer LANGUAGES C CXX)
 SET(BUILD_MAJOR "2")
 SET(BUILD_MINOR "2")
 SET(BUILD_PATCH "12")
-SET(BUILD_VERSION ${BUILD_MAJOR}.${BUILD_MINOR}.${BUILD_PATCH})
-
-SET(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules)
+STRING(REGEX MATCH "^[0-9]+(\\.[0-9]+)?(\\.[0-9]+)?(\\.[0-9]+)?" CMAKE_COMPAT_VERSION "${BUILD_MAJOR}.${BUILD_MINOR}.${BUILD_PATCH}")
+PROJECT(hipercontracer
+        VERSION      "${CMAKE_COMPAT_VERSION}"
+        LANGUAGES    C CXX
+        HOMEPAGE_URL "https://www.nntb.no/~dreibh/hipercontracer")
+SET(PROJECT_SOURCE_URL     "https://github.com/dreibh/hipercontracer")
+SET(PROJECT_BUGTRACKER_URL "https://github.com/dreibh/hipercontracer/issues")
+SET(PROJECT_COPYRIGHT      "Copyright (C) 2015-2027 by Thomas Dreibholz")
 
 IF(NOT "${CMAKE_CXX_STANDARD}")
    # HiPerConTracer also builds with C++17, but libpqxx 8.x expects C++20.
@@ -49,12 +54,24 @@ ENDIF()
 #### CMAKE INCLUDES                                                      ####
 #############################################################################
 
+SET(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules)
+
 INCLUDE(CheckCCompilerFlag)
 INCLUDE(CheckCSourceCompiles)
 INCLUDE(CheckCSourceRuns)
 INCLUDE(CheckIncludeFile)
 INCLUDE(CheckStructHasMember)
+INCLUDE(CheckSymbolExists)
+INCLUDE(CheckTypeSize)
+INCLUDE(FindPackageHandleStandardArgs)
 INCLUDE(GNUInstallDirs)
+
+
+#############################################################################
+#### TESTING                                                             ####
+#############################################################################
+
+INCLUDE(CTest)
 
 
 #############################################################################
@@ -72,25 +89,13 @@ LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/(CMakeFiles|CMakeScripts|_CPack_Packages
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/package-version\\\\.h$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/packaging\\\\.conf$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/(po.*/|src.*/|)Makefile$")
-LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/(po.*|src.*|[^/]*)\\\\.cmake$")
+LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/(cmake_install|CTestTestfile)\\\\.cmake$")
+LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/[^/]*\\\\.cmake$")
+LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/DartConfiguration\\\\.tcl$")
+LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/Testing/")
 INCLUDE(CPack)
 
 ADD_CUSTOM_TARGET(dist COMMAND ${CMAKE_MAKE_PROGRAM} clean package_source)
-
-
-#############################################################################
-#### UNINSTALL                                                           ####
-#############################################################################
-
-IF(NOT TARGET uninstall)
-   CONFIGURE_FILE(
-      "${CMAKE_CURRENT_SOURCE_DIR}/cmake_uninstall.cmake.in"
-      "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake"
-      IMMEDIATE @ONLY)
-
-   ADD_CUSTOM_TARGET(uninstall
-      COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake)
-ENDIF()
 
 
 #############################################################################
@@ -362,7 +367,7 @@ ELSE()
            " * NetBSD:        sudo pkgin -y install zstd\n"
            " * OpenBSD:       sudo pkg_add zstd\n"
            " * Solaris:       sudo pkg install compress/zstd\n"
-           " * Apple:         brew install zsdt")
+           " * Apple:         brew install zstd")
 ENDIF()
 
 # ====== C-ARES =============================================================

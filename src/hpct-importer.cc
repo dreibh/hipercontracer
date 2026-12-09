@@ -145,7 +145,7 @@ int main(int argc, char** argv)
        return 1;
    }
    else if(vm.count("version")) {
-      std::cerr << "HPCT Importer" << " " << HPCT_VERSION << "\n";
+      std::cerr << "HPCT Importer" << " " << PROJECT_VERSION << "\n";
       return 0;
    }
 

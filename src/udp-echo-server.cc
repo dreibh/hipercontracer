@@ -227,7 +227,7 @@ int main(int argc, char *argv[])
        return 1;
    }
    else if(vm.count("version")) {
-      std::cerr << "UDP Echo Server" << " " << HPCT_VERSION << "\n";
+      std::cerr << "UDP Echo Server" << " " << PROJECT_VERSION << "\n";
       return 0;
    }
 

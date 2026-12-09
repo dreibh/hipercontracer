@@ -52,7 +52,7 @@ struct TargetInfo
    unsigned int                          TriggerCounter;
 };
 
-static const std::string                                     ProgramID = std::string("HPCT-Trigger/") + HPCT_VERSION;
+static const std::string                                     ProgramID = std::string("HPCT-Trigger/") + PROJECT_VERSION;
 static std::map<boost::asio::ip::address, std::set<uint8_t>> SourceArray;
 static std::set<boost::asio::ip::address>                    DestinationArray;
 static std::map<boost::asio::ip::address, TargetInfo*>       TargetMap;
@@ -473,7 +473,7 @@ int main(int argc, char** argv)
        return 1;
    }
    else if(vm.count("version")) {
-      std::cerr << "HPCT Trigger" << " " << HPCT_VERSION << "\n";
+      std::cerr << "HPCT Trigger" << " " << PROJECT_VERSION << "\n";
       return 0;
    }
    else if(vm.count("check")) {

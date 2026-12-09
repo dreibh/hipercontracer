@@ -1,0 +1,13 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+exec_prefix=${prefix}
+libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
+
+Name: universalimporter
+Description: HiPerConTracer Universal Importer Library
+Version: @BUILD_VERSION@
+License: GPL-3.0-or-later
+
+Requires: hpctdb hpctio
+Libs: -L${libdir} -luniversalimporter
+Cflags: -I${includedir}

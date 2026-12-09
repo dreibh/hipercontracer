@@ -45,7 +45,7 @@
 #include "traceroute.h"
 
 
-static const std::string                                     ProgramID = std::string("HiPerConTracer/") + HPCT_VERSION;
+static const std::string                                     ProgramID = std::string("HiPerConTracer/") + PROJECT_VERSION;
 static std::map<boost::asio::ip::address, std::set<uint8_t>> SourceArray;
 static std::set<boost::asio::ip::address>                    DestinationArray;
 static std::set<ResultsWriter*>                              ResultsWriterSet;
@@ -425,7 +425,7 @@ int main(int argc, char** argv)
        return 1;
    }
    else if(vm.count("version")) {
-      std::cerr << "HiPerConTracer" << " " << HPCT_VERSION << "\n";
+      std::cerr << "HiPerConTracer" << " " << PROJECT_VERSION << "\n";
       return 0;
    }
    else if(vm.count("check")) {

@@ -45,7 +45,7 @@ typedef std::chrono::high_resolution_clock ResultClock;
 typedef ResultClock::time_point            ResultTimePoint;
 typedef ResultClock::duration              ResultDuration;
 
-static const std::string                   ProgramID = std::string("HPCT-Query/") + HPCT_VERSION;
+static const std::string                   ProgramID = std::string("HPCT-Query/") + PROJECT_VERSION;
 
 
 // ###### Add WHERE clause to SELECT statement ##############################
@@ -428,7 +428,7 @@ int main(int argc, char** argv)
        return 1;
    }
    else if(vm.count("version")) {
-      std::cerr << "HPCT Query" << " " << HPCT_VERSION << "\n";
+      std::cerr << "HPCT Query" << " " << PROJECT_VERSION << "\n";
       return 0;
    }
    boost::algorithm::to_lower(queryType);
