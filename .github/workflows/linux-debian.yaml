@@ -16,7 +16,7 @@
 #
 # Contact: dreibh@simula.no
 
-name: Fedora Linux CI Tests
+name: Debian Linux CI Tests
 
 on:
   push:
@@ -36,14 +36,16 @@ jobs:
     strategy:
       matrix:
         include:
-          # ====== Fedora Linux =============================================
-          - label: "Fedora 44 with Clang"
-            image: fedora:44
-            cc: clang
-            cxx: clang++
+          # ====== Debian Linux =============================================
+          - label: "Debian 13 (Trixie) with GCC"
+            image: debian:trixie
+            cc: gcc
+            cxx: g++
 
     # ###### Build commands #################################################
     name: ${{ matrix.label }}
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     container:
       image: ${{ matrix.image }}
@@ -65,28 +67,24 @@ jobs:
     strategy:
       matrix:
         include:
-          # ====== Fedora Linux =============================================
-          - label: "Fedora 44 with Clang/PPC64"
-            arch: ppc64le
-            distro: fedora43
-            cc: clang
-            cxx: clang++
-          # ====== Fedora Linux =============================================
-          - label: "Fedora 44 with Clang/ARMv8"
-            arch: aarch64
-            distro: fedora43
+          # ====== Debian Linux =============================================
+          - label: "Debian 13 (Trixie) with Clang/ARMv7"
+            arch: arm32v7
+            distro: trixie
             cc: clang
             cxx: clang++
 
     # ###### Build commands #################################################
     name: ${{ matrix.label }}
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       # NOTE: dreibh/run-on-arch-action provides the upstream
       #       uraimo/run-on-arch-action action, with additional dockerfiles
       #       needed for the builds here!
-      - uses: dreibh/run-on-arch-action@dreibh/tests
+      - uses: dreibh/run-on-arch-action@master
         name: Build
         id: build
         with:
@@ -102,19 +100,19 @@ jobs:
   # #### Build Packages                                                  ####
   # #########################################################################
   Package:
-    name: Fedora Packaging
+    name: Debian Packaging
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     container:
-      # The GitHub runner issue with Mock seems to be fixed now:
-      # => https://github.com/rpm-software-management/mock/issues/1487
-      image: fedora:44
-      options: --privileged --cap-add=SYS_ADMIN
+      image: debian:trixie
+      options: --privileged
     steps:
       - uses: actions/checkout@v7
       - name: Packaging
         shell: bash
         run: |
-          CC=clang CXX=clang++ ARCH= ci/ci-setup   package
-          CC=clang CXX=clang++ ARCH= ci/ci-install package
-          CC=clang CXX=clang++ ARCH= ci/ci-build   package
-          ci/ci-test
+          CC=gcc CXX=g++ OS=debian DIST=trixie ARCH= ci/ci-setup   package
+          CC=gcc CXX=g++ OS=debian DIST=trixie ARCH= ci/ci-install package
+          CC=gcc CXX=g++ OS=debian DIST=trixie ARCH= ci/ci-build   package
+          # ci/ci-test   <- Not running on Ubuntu!
