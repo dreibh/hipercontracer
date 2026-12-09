@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-# ==========================================================================
-#              ____        _ _     _     _____           _
-#             | __ ) _   _(_) | __| |   |_   _|__   ___ | |___
-#             |  _ \| | | | | |/ _` |_____| |/ _ \ / _ \| / __|
-#             | |_) | |_| | | | (_| |_____| | (_) | (_) | \__ \
-#             |____/ \__,_|_|_|\__,_|     |_|\___/ \___/|_|___/
+# ===========================================================================
+#                ____        _ _     _     _____           _
+#               | __ ) _   _(_) | __| |   |_   _|__   ___ | |___
+#               |  _ \| | | | | |/ _` |_____| |/ _ \ / _ \| / __|
+#               | |_) | |_| | | | (_| |_____| | (_) | (_) | \__ \
+#               |____/ \__,_|_|_|\__,_|     |_|\___/ \___/|_|___/
 #
-#                           --- Build-Tools ---
-#                https://www.nntb.no/~dreibh/system-tools/
-# ==========================================================================
+#                              --- Build-Tools ---
+#                    https://www.nntb.no/~dreibh/build-tools/
+# ===========================================================================
 #
 # GitHub Actions Scripts
 # Copyright (C) 2018-2026 by Thomas Dreibholz
@@ -48,8 +48,13 @@ except ImportError:
 
 
 # ###### Extract Deb file dependencies ######################################
-debDepLine : Final[re.Pattern[str]] = re.compile(r'^(.*:[ \t]*)(.*)$')
-debDepItem : Final[re.Pattern[str]] = re.compile(r'^([a-zA-Z0-9-+\.]+)[\s]*(|\|.*|\(.*)[\s]*$')
+debDepLine : Final[re.Pattern[str]] = re.compile(
+    r'^(build-depends(?:-indep|-arch)?:[ \t]*)(.*)$',
+    re.IGNORECASE
+)
+debDepItem : Final[re.Pattern[str]] = re.compile(
+    r'^([a-zA-Z0-9.+_-]+)(?::[a-zA-Z0-9-]+)?(?:\s*\([^)]*\))?(?:\s*\[[^\]]*\])?(?:\s*<[^>]*>)*(?:\s*\|.*)?\s*$'
+)
 def extractDebDependencies(line   : str,
                            system : str) -> list[str]:
 
@@ -85,19 +90,21 @@ def extractDebDependencies(line   : str,
 
 
 # ###### Extract RPM spec dependencies ######################################
-rpmDepLine : Final[re.Pattern[str]] = re.compile(r'^(.*:[ \t]*)(.*)$')
-rpmDepItem : Final[re.Pattern[str]] = re.compile(r'^([a-zA-Z0-9-+\.]+)[\s]*(|or[ \t]*.*|\(.*)[\s]*$')
+rpmDepLine : Final[re.Pattern[str]] = re.compile(r'^([^:]+:[ \t]*)(.*)$')
 def extractRPMDependencies(line   : str,
                            system : str) -> list[str]:
 
-   dependencies : list[str]  = []
-   distribution : Final[str] = distro.codename()
+   dependencies : list[str] = []
 
-   # Remove "build-depends:", etc.:
+   # Remove "BuildRequires:", etc.:
    match : re.Match[str] | None = rpmDepLine.match(line)
    if match is not None:
-      dependency = match.group(2).strip()
-      dependencies.append(dependency)
+      raw = match.group(2).strip()
+      # Split comma-separated dependencies while keeping parenthesized expressions intact:
+      for item in re.split(r',(?![^()]*\))', raw):
+         dependency = item.strip()
+         if dependency:
+            dependencies.append(dependency)
 
    return dependencies
 
@@ -153,7 +160,7 @@ if ((system == 'debian') or  (system == 'ubuntu')):
                elif line.startswith('#'):
                   continue
                inside = False
-            if line_lower.startswith(('build-depends:', 'build-depends-indep:')):
+            if line_lower.startswith(('build-depends:', 'build-depends-indep:', 'build-depends-arch:')):
                dependencies = dependencies + extractDebDependencies(line, system)
                inside = True
 
@@ -180,7 +187,7 @@ if ((system == 'debian') or  (system == 'ubuntu')):
 
 # ====== Fedora or OpenSUSE =================================================
 elif ( (system == 'fedora') or (re.match(r'^opensuse-', system)) ):
-   specFiles : Final[list[str]] = glob.glob('rpm/*.spec')
+   specFiles : Final[list[str]] = glob.glob('packaging/*.spec')
    if len(specFiles) == 1:
       with open(specFiles[0], 'r', encoding='utf-8') as fp:
          inside = False
@@ -253,7 +260,7 @@ elif system == 'alpine':
 
 # ====== FreeBSD ============================================================
 elif system == 'freebsd':
-   freeBSDMakefile = glob.glob('freebsd/*/Makefile')
+   freeBSDMakefile = glob.glob('packaging/freebsd/Makefile')
    if len(freeBSDMakefile) == 1:
       freeBSDDirectory = os.path.dirname(freeBSDMakefile[0])
 
