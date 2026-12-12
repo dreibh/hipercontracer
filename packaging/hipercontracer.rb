@@ -1,7 +1,7 @@
 class Hipercontracer < Formula
   desc "High-Performance Connectivity Tracer measurement framework"
   homepage "https://www.nntb.no/~dreibh/hipercontracer/"
-  url "https://www.nntb.no/~dreibh/hipercontracer/download/hipercontracer-2.2.12.tar.xz"
+  url "https://www.nntb.no/~dreibh/hipercontracer/download/hipercontracer-2.2.13.tar.xz"
   sha256 "f427fd1996720c2a562a32940ce7e268544ea913236a4b468b5dc3e52e088e29"
   license "GPL-3.0-or-later"
 

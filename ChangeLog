@@ -1,3 +1,100 @@
+commit 5029503699f69bb1867c6b167bae89ea697889b2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 11 13:08:37 2026 +0100
+
+    Header updates.
+
+commit 697d0093a90706b8c477a0c5ad16d24fb8ca56e5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 11 12:58:35 2026 +0100
+
+    Updated CI configuration
+
+commit fb6f771271913eb588ccac3ac6c87257d8e1e1e2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 11 12:58:34 2026 +0100
+
+    Updated CI scripts
+
+commit 892605bba10ae1e12531ca69ed0bcd68465391cd
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 16:32:25 2026 +0100
+
+    Minor update.
+
+commit 74682562062179cb1e644d6e88b651b2253bcef8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 13:25:10 2026 +0100
+
+    Update to latest Build-Tools.
+
+commit 58ab55023c72636292c87729224cb66b534f13b0
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 12:35:15 2026 +0100
+
+    Updated CI configuration
+
+commit a7385202feef45f67dfdc778e49d1eb5c5e70539
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 12:35:14 2026 +0100
+
+    Updated CI scripts
+
+commit 3b3f98d7bb7389ca77ae9db5b8a5d10b57192952
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 31 10:51:26 2026 +0100
+
+    Versioning update.
+
+commit 20a236c6ad7af88b319cea70604791463ea5e077
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 16:45:50 2026 +0200
+
+    CMakeLists.txt clean-ups.
+
+commit 36c50ea16e8a6bcdb3b169ce72278160f0cc27a9
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Oct 12 14:54:57 2026 +0200
+
+    Updated workflows.
+
+commit feaf0e4c71f25e0287af4aacd9cfc07a836662d2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 8 15:00:16 2026 +0200
+
+    Updated GitHub workflows.
+
+commit 13a6006fcdb9c248ae273a2c4e2c61b616679209
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 7 11:15:34 2026 +0200
+
+    Updated Homebrew formula.
+
+commit 64e597ef14b6d36adcfcd6a7ef9bbdcca39ed750
+Merge: 8a951655 f4daa268
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 6 18:30:20 2026 +0200
+
+    Merge branch 'master' of github.com:dreibh/hipercontracer
+
+commit 8a95165591440c4a9912f663bf8d798c4d8f1f0c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 6 18:30:03 2026 +0200
+
+    Updated APKBUILD file.
+
+commit f4daa2687435224186858ce2cf920ada91a71b5d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 6 18:23:16 2026 +0200
+
+    Updated FreeBSD port.
+
+commit e03cd9a0591eb01c4e07a060ad7960ba1ad3ba45
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 6 17:02:59 2026 +0200
+
+    New release hipercontracer-2.2.12.
+
 commit 28dd8a99ba1155d32c21e7c7feeb6368c826334b
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Tue Oct 6 14:26:45 2026 +0200
