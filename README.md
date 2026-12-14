@@ -222,7 +222,7 @@ brew trust dreibh/tap
 For the complete [HiPerConTracer framework](#-what-is-high-performance-connectivity-tracer-hipercontracer) (all tools, including [HiPerConTracer Database Tools](#-the-hipercontracer-database-tools), Collector and Node management tools, as well as the dependency-heavy example scripts):
 
 ```bash
-brew install hipercontracer
+brew install dreibh/tap/hipercontracer
 ```
 
 
