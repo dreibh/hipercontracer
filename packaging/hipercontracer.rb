@@ -2,7 +2,7 @@ class Hipercontracer < Formula
   desc "High-Performance Connectivity Tracer measurement framework"
   homepage "https://www.nntb.no/~dreibh/hipercontracer/"
   url "https://www.nntb.no/~dreibh/hipercontracer/download/hipercontracer-2.2.13.tar.xz"
-  sha256 "f427fd1996720c2a562a32940ce7e268544ea913236a4b468b5dc3e52e088e29"
+  sha256 "1a869d23abb934ea13049606b2374e7bdc346b5c83f7ceec33372c44280e12ee"
   license "GPL-3.0-or-later"
 
   # Feature options (ON by default, matching FreeBSD OPTIONS_DEFAULT)
